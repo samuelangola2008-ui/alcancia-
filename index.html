@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Alcancía</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <small>Total que tengo</small>
+    <div class="total" id="total">$0</div>
+    <div class="break">
+      <span>Alcancía</span><span id="s-al">$0</span>
+      <span>Ganado en semanas</span><span id="s-ga">$0</span>
+      <span>Excedentes</span><span id="s-ex">$0</span>
+      <span>Marranito</span><span id="s-pi">$0</span>
+      <span>Gastos</span><span id="s-gs">$0</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="al">Alcancía</button>
+    <button role="tab" aria-selected="false" data-t="se">Semanas</button>
+    <button role="tab" aria-selected="false" data-t="pi">Marranito</button>
+    <button role="tab" aria-selected="false" data-t="ga">Gastos</button>
+  </div>
+
+  <section id="al" class="card">
+    <h2>Mis monedas</h2>
+    <p class="hint">Escribe cuántas monedas tienes de cada valor.</p>
+    <div id="coins"></div>
+    <div class="coin" style="border-top:2px solid var(--red);margin-top:6px"><b style="grid-column:1/3">Total alcancía</b><span class="sub" id="al-total">$0</span></div>
+  </section>
+
+  <section id="se" class="card" hidden>
+    <h2>Lo que gano por semana</h2>
+    <p class="hint">Agrega una fila por semana. Excedente = dinero extra que te sobra o te llega.</p>
+    <div class="form">
+      <input type="date" id="w-fecha" aria-label="Fecha">
+      <input type="number" id="w-gan" inputmode="numeric" min="0" placeholder="Ganancia" aria-label="Ganancia">
+      <input type="number" id="w-exc" inputmode="numeric" min="0" placeholder="Excedente (opcional)" aria-label="Excedente">
+      <button class="add" id="w-add">Agregar semana</button>
+    </div>
+    <div id="w-list" style="margin-top:10px"></div>
+  </section>
+
+  <section id="pi" class="card" hidden>
+    <h2>Mi marranito</h2>
+    <p class="hint">Un ahorro aparte con meta. Si ya contaste esa plata en Alcancía, no la repitas aquí.</p>
+    <div class="pigbox">
+      <svg id="pig" class="pig" viewBox="0 0 260 190" role="img" aria-label="Marranito alcancía">
+        <defs><clipPath id="pigclip"><ellipse cx="120" cy="108" rx="84" ry="60"/></clipPath></defs>
+        <g id="p-coin" class="pcoin">
+          <circle cx="120" cy="14" r="13" fill="#f6c453" stroke="#c9922b" stroke-width="3"/>
+          <text x="120" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a10">$</text>
+        </g>
+        <g fill="#f7a6c0" stroke="#d9638a" stroke-width="3" stroke-linejoin="round">
+          <rect x="58" y="148" width="24" height="30" rx="8"/>
+          <rect x="92" y="152" width="24" height="26" rx="8"/>
+          <rect x="140" y="152" width="24" height="26" rx="8"/>
+          <rect x="174" y="148" width="24" height="30" rx="8"/>
+          <path d="M150 58 L160 28 L182 56 Z"/>
+          <path d="M174 64 L198 38 L208 76 Z"/>
+        </g>
+        <ellipse cx="120" cy="108" rx="84" ry="60" fill="#ffd1e0"/>
+        <g clip-path="url(#pigclip)"><rect id="p-fill" x="30" y="168" width="200" height="120" fill="#f48fb1"/></g>
+        <ellipse cx="120" cy="108" rx="84" ry="60" fill="none" stroke="#d9638a" stroke-width="3"/>
+        <rect x="99" y="54" width="42" height="8" rx="4" fill="#b04570"/>
+        <ellipse cx="212" cy="112" rx="20" ry="17" fill="#f7a6c0" stroke="#d9638a" stroke-width="3"/>
+        <ellipse cx="206" cy="112" rx="2.6" ry="4.5" fill="#b04570"/>
+        <ellipse cx="218" cy="112" rx="2.6" ry="4.5" fill="#b04570"/>
+        <circle cx="178" cy="90" r="5" fill="#3a1a2a"/>
+        <circle cx="184" cy="110" r="8" fill="#ff8fb0" opacity=".55"/>
+        <path d="M36 102 q-24 -6 -16 -24 q8 -12 18 0" fill="none" stroke="#d9638a" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="pig-bal" id="p-bal">$0</div>
+      <div class="pig-sub" id="p-pct">Pon una meta para ver cómo se llena</div>
+    </div>
+    <label class="lbl" for="p-meta">Mi meta</label>
+    <input type="number" id="p-meta" inputmode="numeric" min="0" placeholder="¿Cuánto quieres juntar?">
+    <div class="form" style="margin-top:12px">
+      <input type="date" id="p-fecha" aria-label="Fecha">
+      <input type="number" id="p-val" inputmode="numeric" min="0" placeholder="Valor" aria-label="Valor">
+      <input type="text" id="p-con" class="full" placeholder="Nota (opcional)" aria-label="Nota">
+      <button class="add" id="p-dep">Meter al marranito</button>
+      <button class="add alt" id="p-ret">Sacar</button>
+    </div>
+    <div class="pmsg" id="p-msg" aria-live="polite"></div>
+    <div id="p-list" style="margin-top:6px"></div>
+  </section>
+
+  <section id="ga" class="card" hidden>
+    <h2>Mis gastos</h2>
+    <p class="hint">Cada gasto se resta del total.</p>
+    <div class="form">
+      <input type="date" id="g-fecha" aria-label="Fecha">
+      <input type="number" id="g-val" inputmode="numeric" min="0" placeholder="Valor" aria-label="Valor">
+      <input type="text" id="g-con" class="full" placeholder="¿En qué lo gastaste?" aria-label="Concepto">
+      <button class="add full" id="g-add">Agregar gasto</button>
+    </div>
+    <div id="g-list" style="margin-top:10px"></div>
+  </section>
+
+  <div class="foot" id="foot">Tus datos se guardan solos.</div>
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
