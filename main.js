@@ -36,9 +36,7 @@
     $("al-total").textContent=money(al);
     $("s-al").textContent=money(al);$("s-ga").textContent=money(ga);
     $("s-ex").textContent=money(ex);$("s-gs").textContent=gs?"-"+money(gs):money(0);
-    var pi=Math.max(0,pigBal());
-    $("s-pi").textContent=money(pi);
-    $("total").textContent=money(al+ga+ex+pi-gs);
+    $("total").textContent=money(al+ga+ex-gs);
   }
   function renderCoins(){
     var h="";
